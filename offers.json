@@ -1,0 +1,99 @@
+{
+  "version": "0.1-draft",
+  "notes": "Shared contract between Vector DB (member 2), Graph DB (member 3) and Integration (member 6). Field values match the Telco Customer Churn dataset columns. Do not rename offer_id values without telling the whole team.",
+  "offers": [
+    {
+      "offer_id": "OFF_LOYALTY_15",
+      "name": "Loyalty Discount 15%",
+      "type": "discount",
+      "value": "15% off monthly charges for 6 months",
+      "eligibility": {
+        "min_tenure_months": 12,
+        "contract": ["Month-to-month", "One year", "Two year"],
+        "internet_service": ["DSL", "Fiber optic", "No"],
+        "min_churn_risk": "medium"
+      },
+      "target_segment": "SEG_LONG_TENURE"
+    },
+    {
+      "offer_id": "OFF_CONTRACT_UPGRADE",
+      "name": "Contract Upgrade Bonus",
+      "type": "contract",
+      "value": "20% off for 12 months when switching from month-to-month to a one- or two-year contract",
+      "eligibility": {
+        "min_tenure_months": 0,
+        "contract": ["Month-to-month"],
+        "internet_service": ["DSL", "Fiber optic", "No"],
+        "min_churn_risk": "medium"
+      },
+      "target_segment": "SEG_MONTH_TO_MONTH"
+    },
+    {
+      "offer_id": "OFF_FIBER_SPEED",
+      "name": "Free Fiber Speed Upgrade",
+      "type": "service",
+      "value": "Next speed tier free for 3 months",
+      "eligibility": {
+        "min_tenure_months": 3,
+        "contract": ["Month-to-month", "One year", "Two year"],
+        "internet_service": ["Fiber optic"],
+        "min_churn_risk": "low"
+      },
+      "target_segment": "SEG_FIBER"
+    },
+    {
+      "offer_id": "OFF_TECH_SUPPORT_FREE",
+      "name": "Free Tech Support Add-on",
+      "type": "service",
+      "value": "Tech Support and Online Security add-ons free for 6 months",
+      "eligibility": {
+        "min_tenure_months": 0,
+        "contract": ["Month-to-month", "One year", "Two year"],
+        "internet_service": ["DSL", "Fiber optic"],
+        "min_churn_risk": "medium"
+      },
+      "target_segment": "SEG_NO_SUPPORT"
+    },
+    {
+      "offer_id": "OFF_AUTOPAY_CREDIT",
+      "name": "Auto-Pay Credit",
+      "type": "billing",
+      "value": "$5 monthly credit for switching from electronic check to automatic payment",
+      "eligibility": {
+        "min_tenure_months": 0,
+        "contract": ["Month-to-month", "One year", "Two year"],
+        "internet_service": ["DSL", "Fiber optic", "No"],
+        "payment_method": ["Electronic check", "Mailed check"],
+        "min_churn_risk": "low"
+      },
+      "target_segment": "SEG_MANUAL_PAY"
+    },
+    {
+      "offer_id": "OFF_HIGH_VALUE_RETENTION",
+      "name": "High-Value Retention Package",
+      "type": "bundle",
+      "value": "25% off for 12 months plus a dedicated support line",
+      "eligibility": {
+        "min_tenure_months": 24,
+        "min_monthly_charges": 80,
+        "contract": ["Month-to-month", "One year", "Two year"],
+        "internet_service": ["DSL", "Fiber optic"],
+        "min_churn_risk": "high"
+      },
+      "target_segment": "SEG_HIGH_VALUE"
+    }
+  ],
+  "segments": [
+    {"segment_id": "SEG_LONG_TENURE", "name": "Long-tenure customers", "rule": "tenure >= 12"},
+    {"segment_id": "SEG_MONTH_TO_MONTH", "name": "Month-to-month customers", "rule": "Contract == 'Month-to-month'"},
+    {"segment_id": "SEG_FIBER", "name": "Fiber customers", "rule": "InternetService == 'Fiber optic'"},
+    {"segment_id": "SEG_NO_SUPPORT", "name": "Customers without tech support", "rule": "TechSupport == 'No'"},
+    {"segment_id": "SEG_MANUAL_PAY", "name": "Manual payment customers", "rule": "PaymentMethod in ['Electronic check', 'Mailed check']"},
+    {"segment_id": "SEG_HIGH_VALUE", "name": "High-value customers", "rule": "tenure >= 24 and MonthlyCharges >= 80"}
+  ],
+  "churn_risk_levels": {
+    "low": "probability < 0.4",
+    "medium": "0.4 <= probability < 0.7",
+    "high": "probability >= 0.7"
+  }
+}

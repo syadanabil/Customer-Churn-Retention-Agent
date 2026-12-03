@@ -1,0 +1,52 @@
+﻿
+Part 1: input validation
+  PASS  empty query
+  PASS  query not a string
+  PASS  k too large
+  PASS  k not an integer
+  PASS  unknown doc_type
+  PASS  unknown offer_id
+
+Part 2: search results
+  PASS  What is our discount policy for long-term customers?
+  PASS  What are the terms of OFF_AUTOPAY_CREDIT?
+  PASS  Can a customer combine two discounts?
+  PASS  early termination fee if they cancel after upgrading contract
+  PASS  message to present the loyalty discount
+  PASS  eligibility requirements
+  PASS  What should I do if the customer's contract type is unknown?
+  PASS  customer complains internet is slow
+  PASS  Which offer helps a fiber customer with slow speeds?
+  PASS  no answer: What is the weather in Cairo tomorrow?
+  PASS  no answer: Who won the football match yesterday?
+  PASS  no answer: Give me a recipe for chocolate cake
+  PASS  no answer: What are your store opening hours?
+  PASS  no answer: How do I change my Wi-Fi password?
+  PASS  no answer: How much does the new iPhone cost?
+  FAIL  no answer: Do you offer international roaming plans?  got ['04_offer_descriptions.md > Introduction', '04_offer_descriptions.md > [OFF_LOYALTY_15] Loyalty Discount 15%', '03_service_guidelines.md > Honesty rules']
+  FAIL  no answer: can i buy mobile?  got ['03_service_guidelines.md > Handling common reasons for leaving', '02_discount_rules.md > Discount amounts by offer', '04_offer_descriptions.md > [OFF_AUTOPAY_CREDIT] Auto-Pay Credit']
+  FAIL  no answer: Do you have internet??  got ['04_offer_descriptions.md > [OFF_TECH_SUPPORT_FREE] Free Tech Support Add-on', '03_service_guidelines.md > Customers with missing or unclear information', '03_service_guidelines.md > Handling common reasons for leaving']
+
+Part 3: best similarity per question (current MIN_SIMILARITY = 0.55)
+  (each question searched with its own filters, like search_policies does)
+  relevant  0.793  What is our discount policy for long-term customers?
+  relevant  0.752  What are the terms of OFF_AUTOPAY_CREDIT?
+  relevant  0.679  Can a customer combine two discounts?
+  relevant  0.824  early termination fee if they cancel after upgrading contract
+  relevant  0.685  message to present the loyalty discount
+  relevant  0.593  eligibility requirements
+  relevant  0.768  What should I do if the customer's contract type is unknown?
+  relevant  0.638  customer complains internet is slow
+  relevant  0.744  Which offer helps a fiber customer with slow speeds?
+  unrelated 0.390  What is the weather in Cairo tomorrow?
+  unrelated 0.406  Who won the football match yesterday?
+  unrelated 0.415  Give me a recipe for chocolate cake
+  unrelated 0.485  What are your store opening hours?
+  unrelated 0.509  How do I change my Wi-Fi password?
+  unrelated 0.508  How much does the new iPhone cost?
+  unrelated 0.636  Do you offer international roaming plans?
+  unrelated 0.565  can i buy mobile?
+  unrelated 0.601  Do you have internet??
+  -> set MIN_SIMILARITY between the lowest 'relevant' and highest 'unrelated' score.
+
+21 passed, 3 failed
