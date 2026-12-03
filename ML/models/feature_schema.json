@@ -1,0 +1,150 @@
+{
+  "target": "Churn",
+  "features": [
+    {
+      "name": "gender",
+      "type": "categorical",
+      "allowed_values": [
+        "Female",
+        "Male"
+      ]
+    },
+    {
+      "name": "SeniorCitizen",
+      "type": "categorical",
+      "allowed_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Partner",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "Dependents",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "tenure",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 72.0
+    },
+    {
+      "name": "PhoneService",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "MultipleLines",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No phone service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "InternetService",
+      "type": "categorical",
+      "allowed_values": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ]
+    },
+    {
+      "name": "OnlineSecurity",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "OnlineBackup",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "DeviceProtection",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "TechSupport",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "StreamingTV",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "StreamingMovies",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    {
+      "name": "Contract",
+      "type": "categorical",
+      "allowed_values": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ]
+    },
+    {
+      "name": "PaperlessBilling",
+      "type": "categorical",
+      "allowed_values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "PaymentMethod",
+      "type": "categorical",
+      "allowed_values": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ]
+    }
+  ]
+}
