@@ -53,7 +53,7 @@ SEGMENTS = {
     "SEG_LONG_TENURE": "Customers with at least 12 months tenure",
     "SEG_HIGH_VALUE": "Customers with at least 24 months tenure and monthly charges >= 80",
     "SEG_FIBER": "Customers using Fiber optic internet",
-    "SEG_NO_SUPPORT": "DSL or Fiber customers without Tech Support",
+    "SEG_NO_SUPPORT": "Customers with Tech Support = No",
     "SEG_MANUAL_PAY": "Customers paying by Electronic check or Mailed check",
     "SEG_MONTH_TO_MONTH": "Customers with Month-to-month contracts"
 }
@@ -75,10 +75,7 @@ def get_customer_segments(row):
     if row["InternetService"] == "Fiber optic":
         segments.append("SEG_FIBER")
 
-    if (
-        row["TechSupport"] == "No"
-        and row["InternetService"] in ["DSL", "Fiber optic"]
-    ):
+    if row["TechSupport"] == "No":
         segments.append("SEG_NO_SUPPORT")
 
     if row["PaymentMethod"] in [
