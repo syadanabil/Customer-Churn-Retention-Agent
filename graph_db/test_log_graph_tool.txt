@@ -1,0 +1,60 @@
+﻿
+Part 1: input validation
+  PASS  get_customer: empty id
+  PASS  get_customer: id not a string
+  PASS  offers: nothing given
+  PASS  offers: unknown risk level
+  PASS  offers: plan without internet_service
+  PASS  offers: unknown contract
+  PASS  offers: unknown internet service
+  PASS  missing-field message tells the agent to ask the user
+
+Part 2: what is stored in Neo4j
+  PASS  Customer nodes = 7043
+  PASS  Plan nodes = 9
+  PASS  Segment nodes = 6
+  PASS  Offer nodes = 6
+  PASS  Eligibility nodes = 6
+  PASS  ON_PLAN relationships = 7043
+  PASS  TARGETS relationships = 6
+  PASS  REQUIRES relationships = 6
+  PASS  AVAILABLE_FOR relationships = 36
+  PASS  IN_SEGMENT relationships > 0
+  PASS  offer ids match offers.json (same ids as the vector DB)
+  PASS  Churn label is not stored
+
+Part 3: the tool on known customers
+  PASS  get_customer finds 8091-TTVAX
+  PASS  features contain all 17 fields predict_churn needs
+  PASS  plan is 'One year / Fiber optic'
+  PASS  4 segments
+  PASS  unknown customer -> error
+  PASS  unknown customer in offers -> error
+  PASS  8091-TTVAX at risk=None: 4 offer(s)
+  PASS  8091-TTVAX at risk=high: 4 offer(s)
+  PASS  8091-TTVAX at risk=medium: 3 offer(s)
+  PASS  8091-TTVAX at risk=low: 1 offer(s)
+  PASS  9305-CDSKC at high risk: 4 offers, no loyalty or high-value
+  PASS  plan Month-to-month / Fiber optic: all 6 offers
+  PASS  plan Two year / No internet: loyalty and autopay only
+  PASS  segment SEG_FIBER: fiber speed offer
+  PASS  unknown segment -> error
+  PASS  output format {status, data, message}
+  PASS  each offer has offer_id, name, type, value, requirements
+
+Part 4: the whole graph vs the rules (all customers, no risk filter)
+  PASS  graph and pandas agree on all customer-offer pairs (20934 expected)
+  eligible customers per offer (before the risk filter):
+    OFF_AUTOPAY_CREDIT          3977
+    OFF_CONTRACT_UPGRADE        3875
+    OFF_FIBER_SPEED             2752
+    OFF_HIGH_VALUE_RETENTION    1883
+    OFF_LOYALTY_15              4974
+    OFF_TECH_SUPPORT_FREE       3473
+
+Part 5: Neo4j unreachable (takes a few seconds)
+  PASS  get_customer returns an error, no crash
+  PASS  get_eligible_offers returns an error, no crash
+  PASS  message says the database is not available
+
+41 passed, 0 failed
