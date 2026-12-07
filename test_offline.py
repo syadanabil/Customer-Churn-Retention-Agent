@@ -11,8 +11,12 @@ import graph_db.graph_tool as gt
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-DATA = PROJECT_ROOT / "graph_db" / "data"
-
+DATASET_PATH = (
+    PROJECT_ROOT
+    / "ML"
+    / "data"
+    / "Telco-Customer-Churn.csv"
+)
 # Read the same Shared Contract used by the Neo4j loader.
 CONTRACT = json.loads(
     (PROJECT_ROOT / "offers.json").read_text(encoding="utf-8")
@@ -26,7 +30,7 @@ OFFERS = [
     for offer in CONTRACT["offers"]
 ]
 
-DF = pd.read_csv(DATA / "Telco-Customer-Churn.csv")
+DF = pd.read_csv(DATASET_PATH)
 DF["tenure"] = pd.to_numeric(DF["tenure"])
 DF["MonthlyCharges"] = pd.to_numeric(DF["MonthlyCharges"])
 DF["TotalCharges"] = pd.to_numeric(DF["TotalCharges"], errors="coerce")
