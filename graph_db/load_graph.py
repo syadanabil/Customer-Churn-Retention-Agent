@@ -17,8 +17,14 @@ USERNAME = os.getenv("NEO4J_USERNAME")
 PASSWORD = os.getenv("NEO4J_PASSWORD")
 DATABASE = os.getenv("NEO4J_DATABASE")
 
-CSV_PATH = Path(__file__).resolve().parent / "data" / "Telco-Customer-Churn.csv"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+CSV_PATH = (
+    PROJECT_ROOT
+    / "ML"
+    / "data"
+    / "Telco-Customer-Churn.csv"
+)
 # =====================================
 # 2. Read and prepare the dataset
 # =====================================
