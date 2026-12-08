@@ -35,7 +35,7 @@ from langgraph.graph import END, START, StateGraph
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
+from agent.logger import DEFAULT_LOG, format_iteration, write_run  # noqa: E402
 from agent.prompts import SYSTEM_PROMPT, WRAP_UP_PROMPT  # noqa: E402
 from agent.state import MAX_ITERATIONS, AgentState  # noqa: E402
 from agent.tools import TOOLS  # noqa: E402
@@ -172,10 +172,15 @@ def build_graph():
 agent = build_graph()
 
 
-def run_agent(request, log_file=None):
-    """Run the agent on one request. Optionally append the run to a JSONL log file."""
-    initial = {"messages": [HumanMessage(request)], "tool_results": [], "iterations": 0,
-               "logs": [], "stop_reason": None}
+def run_agent(request, log_file=None, history=None, session=None, turn=None):
+    """Run the agent on one request. Optionally append the run to a JSONL log file.
+
+    history: the "messages" of the previous result, to continue a conversation
+    (the CLI uses this so the user can answer the agent's questions, e.g. give
+    missing customer fields). The 5-iteration limit counts per request.
+    """
+    initial = {"messages": list(history or []) + [HumanMessage(request)], "tool_results": [],
+               "iterations": 0, "logs": [], "stop_reason": None}
     final = agent.invoke(initial)
     result = {
         "request": request,
@@ -184,14 +189,10 @@ def run_agent(request, log_file=None):
         "stop_reason": final["stop_reason"],
         "tools_used": [r["tool"] for r in final["tool_results"]],
         "logs": final["logs"],
+        "messages": final["messages"],
     }
     if log_file:
-        path = Path(log_file)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as f:
-            stamp = datetime.now().isoformat(timespec="seconds")
-            for entry in result["logs"]:
-                f.write(json.dumps({"time": stamp, "request": request, **entry}, default=str) + "\n")
+        write_run(result, log_file, session=session, turn=turn)
     return result
 
 
