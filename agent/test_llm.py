@@ -42,8 +42,8 @@ reply = llm.invoke("Reply with exactly this sentence: Gemini is connected.")
 print("  Gemini says:", text_of(reply).strip())
 
 
-# Test 2: asking for a tool
-# A tiny tool that reads offers.json. Gemini only sees its name, description
+# Test 2: asking for a tool.
+# A tiny tool that reads offers.json. Gemini only sees its name, description.
 # and arguments, and decides by itself whether to call it.
 @tool
 def get_offer_name(offer_id: str) -> str:
@@ -54,7 +54,7 @@ def get_offer_name(offer_id: str) -> str:
             return offer["name"]
     return f"Unknown offer_id {offer_id}"
 
-
+#print.
 print("\nTest 2: asking for a tool")
 llm_with_tools = llm.bind_tools([get_offer_name])
 reply = llm_with_tools.invoke("What is the official name of offer OFF_LOYALTY_15?")

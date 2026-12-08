@@ -36,15 +36,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.prompts import SYSTEM_PROMPT, WRAP_UP_PROMPT  # noqa: E402
-from agent.state import MAX_ITERATIONS, AgentState  # noqa: E402
+from agent.prompts import SYSTEM_PROMPT, WRAP_UP_PROMPT  # noqa: E402.
+from agent.state import MAX_ITERATIONS, AgentState  # noqa: E402.
 from agent.tools import TOOLS  # noqa: E402
 
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 
 # ---------------------------------------------------------------------------
-# Helpers
+# Helpers.
 # ---------------------------------------------------------------------------
 def text_of(message):
     """Gemini sometimes returns a list of content blocks instead of a string."""
@@ -71,7 +71,7 @@ def get_llm():
 
 
 # ---------------------------------------------------------------------------
-# Nodes
+# Nodes.
 # ---------------------------------------------------------------------------
 def llm_node(state: AgentState):
     """Gemini decides: call tools, or give the final answer."""
@@ -129,7 +129,7 @@ def wrap_up_node(state: AgentState):
         answer = ""
         print(f"(wrap-up LLM call failed: {exc})")
 
-    if not answer:  # Gemini tried to call a tool anyway, or failed: summarise the tool results
+    if not answer:  # Gemini tried to call a tool anyway, or failed: summarise the tool results.
         lines = [f"- {r['tool']}: [{r['output'].get('status')}] {r['output'].get('message')}"
                  for r in state["tool_results"]]
         answer = ("I reached the limit of tool calls before finishing. What was found:\n"
@@ -140,7 +140,7 @@ def wrap_up_node(state: AgentState):
 
 
 # ---------------------------------------------------------------------------
-# Conditional edges
+# Conditional edges.
 # ---------------------------------------------------------------------------
 def route_after_llm(state: AgentState):
     """Tool calls -> run them. Otherwise the run is finished."""
@@ -154,7 +154,7 @@ def route_after_tools(state: AgentState):
 
 
 # ---------------------------------------------------------------------------
-# The graph
+# The graph.
 # ---------------------------------------------------------------------------
 def build_graph():
     graph = StateGraph(AgentState)

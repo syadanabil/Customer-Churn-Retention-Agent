@@ -5,7 +5,7 @@ Calls each of the four agent tools directly (no LLM), the way the tool node
 will call them, and prints what Gemini will see.
 
 Run from the project folder:
-    python agent/test_tools.py
+   (python agent/test_tools.py)
 """
 
 import sys
@@ -26,7 +26,7 @@ for t in TOOLS:
     first_line = t.description.strip().splitlines()[0]
     print(f"  - {t.name}({args})\n      {first_line}")
 
-# The agent's main flow, one tool at a time
+# The agent's main flow, one tool at a time.
 customer = show("1. get_customer", get_customer.invoke({"customer_id": "9305-CDSKC"}))
 
 if customer["status"] == "ok":
@@ -42,9 +42,9 @@ if customer["status"] == "ok":
 show("4. search_policies", search_policies.invoke(
     {"query": "What is our discount policy for long-term customers?"}))
 
-# Missing fields: predict_churn must say which ones, so the agent can ask the user
+# Missing fields: predict_churn must say which ones, so the agent can ask the user.
 show("5. predict_churn with missing fields", predict_churn.invoke({"tenure": 5, "Contract": "Month-to-month"}))
 
-# A plan question, no customer needed
+# A plan question, no customer needed.
 show("6. get_eligible_offers for a plan",
      get_eligible_offers.invoke({"contract": "Month-to-month", "internet_service": "Fiber optic"}))

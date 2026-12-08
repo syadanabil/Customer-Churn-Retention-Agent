@@ -13,7 +13,7 @@ from typing import Annotated, Optional, TypedDict
 
 from langgraph.graph.message import add_messages
 
-# The plan: at most 5 iterations per request. One iteration = one round in
+# The plan: at most 5 iterations per request. One iteration = one round in.
 # which the LLM asks for tools and the tool node runs them.
 MAX_ITERATIONS = 5
 

@@ -56,7 +56,7 @@ For a customer who may cancel, end with: the churn risk and its main reasons,
 the recommended offer and why, its key terms, conditions to confirm, and a short
 personalized message the support agent can send, based on the message template."""
 
-WRAP_UP_PROMPT = """You have reached the limit of tool calls for this request and cannot call
-any more tools. Using only the tool results above, write your final answer now:
-state clearly what was found, what is still unresolved, and what the support
+WRAP_UP_PROMPT = """You have reached the limit of tool calls for this request, and cannot call
+any more tools. Using only the tool results above,write your final answer now:
+state clearly what was found, what is still unresolved,and what the support
 agent should do next."""
