@@ -1,0 +1,54 @@
+Agent graph tests with a fake LLM - 2026-12-08T06:46:31
+
+1. Early stop: the LLM answers without tools
+  PASS  0 iterations, stop_reason 'answered'
+  PASS  no tools used
+  PASS  final answer logged
+
+2. One tool, then answer
+  PASS  1 iteration, stop_reason 'answered'
+  PASS  the tool result was sent back to the LLM
+  PASS  iteration log has number, reasoning, action, tool input, tool output
+
+3. Several tool calls in one round = one iteration
+  PASS  3 tool calls, 1 iteration
+  PASS  all 3 logged with iteration 1
+
+4. Iteration cap: the LLM keeps asking for tools
+  PASS  stops at exactly 5 iterations
+  PASS  stop_reason 'iteration_limit'
+  PASS  5 tool calls ran, no more
+  PASS  wrap-up node asked the LLM with the wrap-up prompt
+  PASS  answer is the wrap-up text
+  PASS  wrap-up logged
+
+5. Wrap-up fallback: the LLM still asks for a tool at the wrap-up
+  PASS  still stops at the cap
+  PASS  answer is built from the tool results instead
+
+6. Tool problems never crash the agent
+  PASS  unknown tool name: error result, run continues to an answer
+  PASS  unknown tool name: the error was shown to the LLM
+  PASS  invalid input (risk_level='very_high', real wrapper): error result, run continues to an answer
+  PASS  invalid input (risk_level='very_high', real wrapper): the error was shown to the LLM
+  PASS  tool raises an exception: error result, run continues to an answer
+  PASS  tool raises an exception: the error was shown to the LLM
+  PASS  tool returns an error (Neo4j stopped): error result, run continues to an answer
+  PASS  tool returns an error (Neo4j stopped): the error was shown to the LLM
+
+7. The LLM itself fails
+  PASS  no crash, stop_reason 'llm_error'
+  PASS  clear message to the user
+
+8. Conversation history (CLI memory)
+  PASS  the first request is still in the conversation
+  PASS  the iteration count starts again at 0 for the new request
+
+9. JSONL log file
+  PASS  one line per log entry (tool call + final answer)
+  PASS  each line is valid JSON with time, request, iteration, action
+  PASS  tool line has tool_input and tool_output
+  PASS  final line has the answer and stop_reason
+  PASS  session and turn recorded
+
+Result: 33 passed, 0 failed

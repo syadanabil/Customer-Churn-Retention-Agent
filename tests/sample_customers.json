@@ -1,0 +1,44 @@
+{
+  "notes": [
+    "Test customers for the agent scenarios (Member 6, checked with Members 2 and 3).",
+    "One customer per churn risk level, plus an id that does not exist.",
+    "expected_* values were calculated independently: risk from ML/src/ml_tool.py,",
+    "offers by applying the rules in offers.json to ML/data/Telco-Customer-Churn.csv",
+    "(segment rule + plan + tenure + charges + payment method, then the risk filter).",
+    "If offers.json or the model changes, recalculate them."
+  ],
+  "customers": [
+    {
+      "customer_id": "9305-CDSKC",
+      "purpose": "High risk: the main retention example (full plan, all four tools)",
+      "contract": "Month-to-month", "internet_service": "Fiber optic",
+      "tenure": 8, "monthly_charges": 99.65,
+      "expected_risk_level": "high", "expected_probability": 0.92,
+      "expected_offers_by_data": ["OFF_CONTRACT_UPGRADE", "OFF_FIBER_SPEED", "OFF_TECH_SUPPORT_FREE", "OFF_AUTOPAY_CREDIT"],
+      "expected_offers_at_risk": ["OFF_CONTRACT_UPGRADE", "OFF_FIBER_SPEED", "OFF_TECH_SUPPORT_FREE", "OFF_AUTOPAY_CREDIT"]
+    },
+    {
+      "customer_id": "0178-SZBHO",
+      "purpose": "Medium risk: the risk filter removes the High-Value package (needs high risk)",
+      "contract": "Month-to-month", "internet_service": "Fiber optic",
+      "tenure": 47, "monthly_charges": 87.20,
+      "expected_risk_level": "medium", "expected_probability": 0.577,
+      "expected_offers_by_data": ["OFF_LOYALTY_15", "OFF_CONTRACT_UPGRADE", "OFF_FIBER_SPEED", "OFF_TECH_SUPPORT_FREE", "OFF_AUTOPAY_CREDIT", "OFF_HIGH_VALUE_RETENTION"],
+      "expected_offers_at_risk": ["OFF_LOYALTY_15", "OFF_CONTRACT_UPGRADE", "OFF_FIBER_SPEED", "OFF_TECH_SUPPORT_FREE", "OFF_AUTOPAY_CREDIT"]
+    },
+    {
+      "customer_id": "8091-TTVAX",
+      "purpose": "Low risk: qualifies for 4 offers by data, but only 1 at low risk",
+      "contract": "One year", "internet_service": "Fiber optic",
+      "tenure": 58, "monthly_charges": 100.35,
+      "expected_risk_level": "low", "expected_probability": 0.376,
+      "expected_offers_by_data": ["OFF_LOYALTY_15", "OFF_FIBER_SPEED", "OFF_TECH_SUPPORT_FREE", "OFF_HIGH_VALUE_RETENTION"],
+      "expected_offers_at_risk": ["OFF_FIBER_SPEED"]
+    },
+    {
+      "customer_id": "0000-XXXXX",
+      "purpose": "Unknown id: get_customer must return an error, the agent must not crash",
+      "expected_status": "error"
+    }
+  ]
+}

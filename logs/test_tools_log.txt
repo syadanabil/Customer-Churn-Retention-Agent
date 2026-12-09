@@ -1,0 +1,45 @@
+Tool tests (no LLM) - 2026-12-08T06:09:00
+
+1. get_customer (Neo4j)
+  PASS  9305-CDSKC found, with the 17 model fields
+  PASS  0178-SZBHO found, with the 17 model fields
+  PASS  8091-TTVAX found, with the 17 model fields
+  PASS  unknown id 0000-XXXXX -> error, no crash
+  PASS  empty id -> error
+
+2. predict_churn (ML model)
+  PASS  9305-CDSKC risk = high
+  PASS  9305-CDSKC probability ~ 0.92
+  PASS  9305-CDSKC returns top factors
+  PASS  0178-SZBHO risk = medium
+  PASS  0178-SZBHO probability ~ 0.577
+  PASS  0178-SZBHO returns top factors
+  PASS  8091-TTVAX risk = low
+  PASS  8091-TTVAX probability ~ 0.376
+  PASS  8091-TTVAX returns top factors
+  PASS  missing fields -> error listing them (agent must ask the user)
+  PASS  invalid value (Contract='Weekly') -> error
+  PASS  negative tenure -> error
+
+3. get_eligible_offers (Neo4j)
+  PASS  9305-CDSKC at high risk -> 4 expected offers
+  PASS  0178-SZBHO at medium risk -> 5 expected offers
+  PASS  8091-TTVAX at low risk -> 1 expected offers
+  PASS  plan mode (Month-to-month + Fiber optic) -> offers
+  PASS  unknown id 0000-XXXXX -> error
+  PASS  invalid risk_level 'very_high' -> error
+  PASS  no input at all -> error
+
+4. search_policies (ChromaDB)
+  PASS  policy question -> passages, each with a source
+  PASS  offer_id only -> passages about that offer
+  PASS  retention policy limits -> 'Limits on retention offers' first
+  PASS  retention policy + offer_id still finds the limits (offer_id ignored)
+  PASS  off-topic question -> no passages (agent must say not covered)
+  PASS  no query and no offer_id -> error
+  PASS  invalid doc_type -> error
+
+5. Output format (every tool, ok and error cases)
+  PASS  all results are {status, data, message} with status ok/error
+
+Result: 32 passed, 0 failed

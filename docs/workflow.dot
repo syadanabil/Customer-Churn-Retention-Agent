@@ -1,0 +1,42 @@
+// docs/workflow.dot - LangGraph workflow and tool connections
+digraph workflow {
+  graph [fontname="DejaVu Sans", fontsize=15, nodesep=1.0, ranksep=0.55, pad=0.35, bgcolor="white",
+         label="The LLM node loops through tools, at most five times", labelloc=t, labeljust=l,
+         fontcolor="#111111", splines=ortho];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff",
+         color="#c9c9c9", penwidth=1.3, margin="0.25,0.12", width=2.1];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#a9a9a9", fontcolor="#555555", arrowsize=0.7];
+
+  user  [label=<<b>User (CLI)</b><br/><font color="#666666" point-size="9.5">types a request</font>>];
+  llm   [label=<<b>LLM node</b><br/><font color="#666666" point-size="9.5">Gemini picks next action</font>>,
+         fillcolor="#e6f0fb", color="#4a86c8", penwidth=1.8];
+  cont  [label="Continue?", shape=diamond, style=filled, width=1.8, height=0.9, margin=0];
+  final [label=<<b>Final answer</b><br/><font color="#666666" point-size="9.5">grounded in tool results</font>>];
+
+  state [label=<<b>Graph state</b><br/><font color="#666666" point-size="9.5">messages, tool results, iteration count, logs</font>>, width=3];
+  tools [label=<<b>Tool node</b><br/><font color="#666666" point-size="9.5">runs tools, counts and logs the iteration</font>>, width=3];
+  wrap  [label=<<b>Wrap-up node</b><br/><font color="#666666" point-size="9.5">found / unresolved / next steps</font>>,
+         fillcolor="#fff4e0", color="#e0a040"];
+
+  ml     [label=<<b>ML classifier</b><br/><font color="#666666" point-size="9.5">predict_churn</font>>];
+  chroma [label=<<b>ChromaDB</b><br/><font color="#666666" point-size="9.5">search_policies</font>>];
+  neo4j  [label=<<b>Neo4j graph</b><br/><font color="#666666" point-size="9.5">get_customer, get_eligible_offers</font>>, width=2.6];
+
+  { rank=same; user; llm; cont; final; }
+  { rank=same; state; tools; wrap; }
+  { rank=same; ml; chroma; neo4j; }
+
+  user -> llm;
+  llm  -> cont;
+  cont -> final [xlabel="no tool call"];
+  cont -> tools [xlabel="yes: tool call"];
+  tools -> llm  [xlabel="JSON result\n(iterations < 5)"];
+  tools -> wrap [xlabel="5th iteration", color="#e0a040", fontcolor="#b07010"];
+  wrap -> final;
+  state -> llm [style=dashed, arrowhead=none];
+  tools -> ml; tools -> chroma; tools -> neo4j;
+
+  // keep the bottom row in order under the tool node
+  ml -> chroma -> neo4j [style=invis];
+  state -> tools [style=invis];
+}
