@@ -141,6 +141,11 @@ def search_policies(
     never invent policy. Cite each passage's 'source' in your answer.
     """
     from Vector_Db import vector_tool
+    # The general documents have no offer-specific sections (their passages are
+    # stored with offer_id "general"), so an offer_id filter there always finds
+    # nothing and wastes an iteration. Ignore offer_id for those doc types.
+    if offer_id and doc_type in ("retention_policy", "discount_rules", "service_guidelines"):
+        offer_id = None
     if not query:
         if not offer_id:
             return {"status": "error", "data": [],
