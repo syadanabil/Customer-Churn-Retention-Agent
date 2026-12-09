@@ -33,7 +33,7 @@ def _safe(call):
 
 
 # ---------------------------------------------------------------------------
-# 1. get_customer
+# 1. get_customers.
 # ---------------------------------------------------------------------------
 @tool
 def get_customer(customer_id: str) -> dict:
@@ -49,7 +49,7 @@ def get_customer(customer_id: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 2. predict_churn
+# 2. predict_churn.
 # ---------------------------------------------------------------------------
 class ChurnFeatures(BaseModel):
     """The 17 customer fields the churn model uses (names as in the dataset)."""
@@ -89,7 +89,7 @@ def predict_churn(**features) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 3. get_eligible_offers
+# 3. get_eligible_offers.
 # ---------------------------------------------------------------------------
 @tool
 def get_eligible_offers(
@@ -118,7 +118,7 @@ def get_eligible_offers(
 
 
 # ---------------------------------------------------------------------------
-# 4. search_policies
+# 4. search_policies.
 # ---------------------------------------------------------------------------
 @tool
 def search_policies(
